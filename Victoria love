@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kainat Victoria ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      height:100vh;
+      overflow:hidden;
+      background:linear-gradient(135deg,#ffd6e7,#ff8fb1);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:white;
+      position:relative;
+    }
+
+    .container{
+      position:relative;
+      z-index:5;
+      text-align:center;
+      width:90%;
+      max-width:700px;
+      padding:20px;
+    }
+
+    .bear{
+      font-size:90px;
+      animation:bounce 2s infinite ease-in-out;
+      margin-bottom:10px;
+    }
+
+    @keyframes bounce{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-20px)}
+    }
+
+    h1{
+      font-family:'Dancing Script',cursive;
+      font-size:clamp(2.8rem,7vw,5rem);
+      margin-bottom:15px;
+      text-shadow:0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .subtitle{
+      font-style:italic;
+      font-size:1.1rem;
+      margin-bottom:30px;
+    }
+
+    .closing{
+      margin-top:35px;
+      opacity:0.95;
+    }
+
+    .buttons{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:40px;
+      margin-top:25px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      border:none;
+      cursor:pointer;
+      transition:0.3s;
+      font-family:'Poppins',sans-serif;
+      font-weight:600;
+    }
+
+    .yes-btn{
+      padding:18px 48px;
+      font-size:1.3rem;
+      border-radius:999px;
+      background:linear-gradient(135deg,#ff1744,#ff5c8a);
+      color:white;
+      box-shadow:0 0 25px rgba(255,0,76,0.4);
+    }
+
+    .yes-btn:hover{
+      transform:scale(1.08);
+      box-shadow:0 0 40px rgba(255,0,76,0.8);
+    }
+
+    .no-btn{
+      padding:12px 25px;
+      border-radius:999px;
+      background:white;
+      color:#ff3366;
+      border:2px solid #ff3366;
+      font-size:1rem;
+      position:relative;
+      z-index:20;
+    }
+
+    .heart{
+      position:fixed;
+      bottom:-40px;
+      pointer-events:none;
+      animation:floatUp linear infinite;
+      opacity:0;
+      z-index:1;
+    }
+
+    @keyframes floatUp{
+      0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+      }
+      10%{opacity:1;}
+      90%{opacity:1;}
+      100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    .celebration{
+      position:fixed;
+      inset:0;
+      display:none;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      background:linear-gradient(135deg,#ff9ec4,#ff4f81);
+      z-index:100;
+      overflow:hidden;
+      text-align:center;
+    }
+
+    .yay{
+      font-family:'Dancing Script',cursive;
+      font-size:clamp(4rem,10vw,8rem);
+      animation:pulse 1s infinite;
+    }
+
+    .spin{
+      font-size:90px;
+      animation:spin 3s linear infinite;
+      margin:20px 0;
+    }
+
+    .yes-message{
+      font-size:1.4rem;
+      padding:0 20px;
+    }
+
+    @keyframes pulse{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.15)}
+    }
+
+    @keyframes spin{
+      from{transform:rotate(0deg)}
+      to{transform:rotate(360deg)}
+    }
+
+    .confetti{
+      position:absolute;
+      width:10px;
+      height:10px;
+      animation:confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall{
+      from{
+        transform:translateY(-120vh) rotate(0deg);
+      }
+      to{
+        transform:translateY(120vh) rotate(720deg);
+      }
+    }
+
+    @media(max-width:600px){
+      .buttons{
+        flex-direction:column;
+      }
+
+      .yes-btn{
+        width:220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="hearts"></div>
+
+<div class="container" id="mainContent">
+  <div class="bear">🧸</div>
+
+  <h1>Will You Be My Love, Kainat Victoria?</h1>
+
+  <div class="subtitle">
+    "I've been gathering courage to ask you this..."
+  </div>
+
+  <div class="buttons">
+    <button class="btn yes-btn" id="yesBtn">Yes 💖</button>
+    <button class="btn no-btn" id="noBtn">No</button>
+  </div>
+
+  <div class="closing">
+    Every love story is beautiful, but ours is my favourite
+  </div>
+</div>
+
+<div class="celebration" id="celebration">
+  <div class="yay">Yayyyy!!</div>
+  <div class="spin">💖</div>
+  <div class="yes-message">
+    I knew you'd say yes...
+  </div>
+</div>
+
+<script>
+
+const EMAIL = "https://formsubmit.co/ajax/imad45622@gmail.com";
+
+let noCount = 0;
+let heartsRunning = true;
+
+// Floating Hearts
+const heartsContainer = document.getElementById('hearts');
+
+function createHeart(){
+  if(!heartsRunning) return;
+
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.innerHTML = ['💖','💕','💘','❤️','💗'][Math.floor(Math.random()*5)];
+
+  heart.style.left = Math.random()*100 + 'vw';
+  heart.style.fontSize = (Math.random()*25 + 15) + 'px';
+  heart.style.animationDuration = (Math.random()*6 + 5) + 's';
+
+  heartsContainer.appendChild(heart);
+
+  setTimeout(()=>{
+    heart.remove();
+  },11000);
+}
+
+for(let i=0;i<15;i++){
+  createHeart();
+}
+
+setInterval(()=>{
+  for(let i=0;i<15;i++) createHeart();
+},1400);
+
+// No Button Logic
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+
+const messages = [
+  'Nope, not an option!',
+  'Try again!',
+  'You sure about that?',
+  'Not happening!',
+  'Think again!'
+];
+
+let msgIndex = 0;
+
+function moveNoButton(){
+  noCount++;
+
+  const yesRect = yesBtn.getBoundingClientRect();
+
+  let randomX, randomY;
+  let overlap = true;
+
+  while(overlap){
+    randomX = Math.random() * (window.innerWidth - 220);
+    randomY = Math.random() * (window.innerHeight - 120);
+
+    overlap = !(
+      randomX + 150 < yesRect.left - 50 ||
+      randomX > yesRect.right + 50 ||
+      randomY + 60 < yesRect.top - 50 ||
+      randomY > yesRect.bottom + 50
+    );
+  }
+
+  noBtn.style.position = 'fixed';
+  noBtn.style.left = randomX + 'px';
+  noBtn.style.top = randomY + 'px';
+
+  noBtn.innerText = messages[msgIndex];
+  msgIndex = (msgIndex + 1) % messages.length;
+}
+
+noBtn.addEventListener('mouseover', moveNoButton);
+noBtn.addEventListener('click', function(e){
+  e.preventDefault();
+  moveNoButton();
+});
+
+noBtn.addEventListener('touchstart', function(e){
+  e.preventDefault();
+  moveNoButton();
+});
+
+// Send Email Function
+function sendEmail(status){
+
+  fetch(EMAIL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify({
+      subject: 'Kainat Victoria Response 💖',
+      message:
+`Response: ${status}
+
+No Button Clicks: ${noCount}
+
+Time: ${new Date().toLocaleString()}
+
+From: Valentine Proposal Page`
+    })
+  })
+  .then(response => response.json())
+  .then(data => console.log('Email Sent'))
+  .catch(error => console.log(error));
+}
+
+// YES Button
+const celebration = document.getElementById('celebration');
+const mainContent = document.getElementById('mainContent');
+
+yesBtn.addEventListener('click', ()=>{
+
+  sendEmail('YES CLICKED ❤️');
+
+  heartsRunning = false;
+  heartsContainer.innerHTML = '';
+
+  mainContent.style.display = 'none';
+  celebration.style.display = 'flex';
+
+  createConfetti();
+});
+
+// Confetti
+function createConfetti(){
+
+  const colors = [
+    '#ff1744','#ff9100','#ffee58',
+    '#69f0ae','#40c4ff','#b388ff',
+    '#ffffff','#ff80ab'
+  ];
+
+  for(let i=0;i<120;i++){
+
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+
+    confetti.style.background = colors[Math.floor(Math.random()*colors.length)];
+    confetti.style.left = Math.random()*100 + 'vw';
+    confetti.style.top = Math.random()*-100 + 'vh';
+    confetti.style.width = (Math.random()*10 + 5) + 'px';
+    confetti.style.height = (Math.random()*14 + 5) + 'px';
+    confetti.style.animationDuration = (Math.random()*3 + 3) + 's';
+    confetti.style.borderRadius = Math.random()>0.5 ? '50%' : '2px';
+
+    celebration.appendChild(confetti);
+  }
+}
+
+</script>
+
+</body>
+</html>
